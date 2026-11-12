@@ -47,5 +47,6 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+/src/app/core/services/firebase-config.generated.ts
 *firebase-adminsdk*.json
 *-service-account*.json

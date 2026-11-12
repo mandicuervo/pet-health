@@ -7,15 +7,7 @@ import {
   UserCredential,
 } from 'firebase/auth';
 import { getApp, getApps, initializeApp } from 'firebase/app';
-
-const firebaseConfig = {
-  apiKey: 'AIzaSyCLaoWP3ULeNZ5-n2mALbHEJAXi8letlYY',
-  authDomain: 'pet-health-e4ee8.firebaseapp.com',
-  projectId: 'pet-health-e4ee8',
-  storageBucket: 'pet-health-e4ee8.firebasestorage.app',
-  messagingSenderId: '821180977695',
-  appId: '1:821180977695:web:f968a5357915b132c33b2a',
-};
+import { firebaseConfig } from './firebase-config.generated';
 
 const firebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
 

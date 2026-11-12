@@ -4,6 +4,11 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Development server
 
+Copy `.env.example` to `.env` and fill in the Firebase web app configuration
+from the Firebase console. The `.env` file is ignored by Git. This configuration
+is included in the frontend bundle, so the API key is public; restrict it in
+Google Cloud Console and never put service-account credentials here.
+
 To start a local development server, run:
 
 ```bash
