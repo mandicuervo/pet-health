@@ -1,64 +1,176 @@
-# PetHealth
+# PetHealth Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+Angular web application for tracking the health and care of pets. The
+frontend manages pets, weight records, meals, the food diary, and pet profiles.
 
-## Development server
+Language versions: [Portuguese](README.pt.md) | [Spanish](README.es.md)
 
-Copy `.env.example` to `.env` and fill in the Firebase web app configuration
-from the Firebase console. The `.env` file is ignored by Git. This configuration
-is included in the frontend bundle, so the API key is public; restrict it in
-Google Cloud Console and never put service-account credentials here.
+## Features
 
-To start a local development server, run:
+- Sign up and login with Google Authentication/Firebase
+- Initial pet setup
+- Switch between multiple pets
+- Weight and daily calorie dashboard
+- Weight history
+- Meal and health record entry
+- Food catalog and daily meal plan
+- Pet profile, customization, and theme preferences
+- Portuguese, English, and Spanish interface
+- Local persistence in the browser with `localStorage`
 
-```bash
-ng serve
-```
+## Technologies
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 22
+- TypeScript 6
+- RxJS 7
+- Firebase Authentication
+- Angular Router
+- `@ngx-translate/core`
+- SCSS
+- Vitest
 
-## Code scaffolding
+## Requirements
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js and npm
+- A Firebase Authentication project
+- The PetHealth API running on `http://localhost:3000`
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Installation
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
+Copy the example file and add the Firebase web application values:
 
-For end-to-end (e2e) testing, run:
+**Windows Command Prompt**
 
 ```bash
-ng e2e
+copy .env.example .env
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+**Windows PowerShell**
 
-## Additional Resources
+```powershell
+Copy-Item .env.example .env
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Complete `.env`:
+
+```dotenv
+FIREBASE_API_KEY=
+FIREBASE_AUTH_DOMAIN=
+FIREBASE_PROJECT_ID=
+FIREBASE_STORAGE_BUCKET=
+FIREBASE_MESSAGING_SENDER_ID=
+FIREBASE_APP_ID=
+```
+
+Firebase configuration is included publicly in the frontend bundle. Restrict the
+API key usage in Google Cloud Console and enable the Google provider in Firebase
+Authentication. Never add administrator credentials or service-account files.
+
+Before `npm start`, `npm run build`, `npm run watch`, and `npm test`, the
+`scripts/generate-firebase-config.mjs` script generates
+`src/app/core/services/firebase-config.generated.ts` from `.env`.
+
+## Local development
+
+Start the API on port `3000`, then run:
+
+```bash
+npm start
+```
+
+Open `http://localhost:4200/`.
+
+The Angular CLI proxy in `proxy.conf.json` forwards `/api/*` requests to
+`http://localhost:3000`.
+
+## Scripts
+
+```bash
+npm start        # Generates Firebase config and starts development server
+npm run build    # Generates Firebase config and creates production build
+npm run watch    # Generates Firebase config and builds in watch mode
+npm test         # Generates Firebase config and runs unit tests
+npm run ng -- <command>
+                 # Runs Angular CLI commands
+```
+
+Examples:
+
+```bash
+npm run ng -- generate component src/app/features/example
+npm run ng -- generate --help
+```
+
+## Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Dashboard |
+| `/welcome` | Welcome screen |
+| `/login` | Login |
+| `/register` | Sign up |
+| `/setup` | First pet setup |
+| `/pets/new` | Add another pet |
+| `/weight` | Weight tracking |
+| `/records/new` | New record |
+| `/food-diary` | Food diary |
+| `/foods` | Food catalog and management |
+| `/profile` | Profile |
+| `/profile/customization` | Pet customization |
+
+## Project structure
+
+```text
+src/
+  app/
+    core/
+      components/   # Shared components
+      models/       # Data types and models
+      services/     # API, authentication, state, and theme
+      utils/        # Shared utilities
+    features/
+      auth/         # Welcome, login, and sign-up
+      dashboard/    # Main summary
+      food-diary/   # Feeding history
+      foods/        # Food catalog
+      pet-customization/ # Pet setup
+      profile/      # Profile and preferences
+      records/      # Record forms
+      weight/       # Weight tracking
+  public/
+    i18n/           # Translation files
+    images/         # Public images
+```
+
+## API and authentication
+
+Frontend methods call relative `/api` paths with `HttpClient`. The
+`firebaseAuthInterceptor` adds the Firebase token as
+`Authorization: Bearer <token>` on API requests.
+
+1. The user signs in with Google through Firebase.
+2. The frontend obtains the current session ID token.
+3. The interceptor sends the token with `/api/*` requests.
+4. The proxy forwards requests to the API on port `3000`.
+
+## Tests
+
+Run the unit test suite with:
+
+```bash
+npm test
+```
+
+Tests use Vitest through the Angular CLI.
+
+## Production build
+
+```bash
+npm run build
+```
+
+Optimized artifacts are generated in `dist/pet-health/browser/`.
