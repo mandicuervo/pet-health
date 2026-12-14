@@ -26,7 +26,7 @@
   @if (tabs().length === 0) {
     <p class="empty-state">{{ 'records.noEnabledTypes' | translate }}</p>
   } @else if (activeTab() === 'food') {
-    <app-food-form (saved)="onFoodSaved()" />
+    <app-meal-entry-form (saved)="onMealSaved()" />
   } @else {
     <app-health-entry-form [entryType]="healthEntryType()" (saved)="onHealthEntrySaved()" />
   }

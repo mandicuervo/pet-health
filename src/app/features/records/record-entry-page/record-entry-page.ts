@@ -1,10 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PageHeader } from '../../../core/components/page-header/page-header';
 import { PetTracking } from '../../../core/models/pet.model';
 import { PetData } from '../../../core/services/pet-data';
-import { FoodForm } from '../../foods/food-form/food-form';
 import { HealthEntryForm } from '../health-entry-form/health-entry-form';
+import { MealEntryForm } from '../meal-entry-form/meal-entry-form';
 
 type RecordTab = 'bloodGlucose' | 'insulin' | 'medication' | 'food';
 
@@ -21,13 +22,14 @@ const RECORD_TABS: RecordTabOption[] = [
 ];
 
 @Component({
-  imports: [FoodForm, HealthEntryForm, PageHeader, TranslatePipe],
+  imports: [HealthEntryForm, MealEntryForm, PageHeader, TranslatePipe],
   selector: 'app-record-entry-page',
   styleUrl: './record-entry-page.scss',
   templateUrl: './record-entry-page.html',
 })
 export class RecordEntryPage {
   private readonly petData = inject(PetData);
+  private readonly route = inject(ActivatedRoute);
   readonly pet = this.petData.pet;
   readonly activeTab = signal<RecordTab>('food');
   readonly errorKey = signal<string | undefined>(undefined);
@@ -42,7 +44,9 @@ export class RecordEntryPage {
   });
 
   constructor() {
-    this.activeTab.set(this.tabs()[0]?.id ?? 'food');
+    const requestedTab = this.route.snapshot.queryParamMap.get('tab');
+    const initialTab = this.tabs().find((tab) => tab.id === requestedTab);
+    this.activeTab.set(initialTab?.id ?? this.tabs()[0]?.id ?? 'food');
   }
 
   selectTab(tab: RecordTab): void {
@@ -54,9 +58,9 @@ export class RecordEntryPage {
     this.successKey.set(undefined);
   }
 
-  onFoodSaved(): void {
+  onMealSaved(): void {
     this.errorKey.set(undefined);
-    this.successKey.set('records.foodSaved');
+    this.successKey.set('records.saved');
   }
 
   onHealthEntrySaved(): void {
