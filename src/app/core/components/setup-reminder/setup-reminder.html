@@ -17,6 +17,7 @@
         <li>
           <a
             [routerLink]="task.path"
+            [queryParams]="task.queryParams"
             class="setup-task"
             [class.completed]="task.complete"
             [attr.aria-label]="

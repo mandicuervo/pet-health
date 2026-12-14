@@ -57,9 +57,7 @@ export class DashboardPage {
   readonly foodEnabled = computed(() => this.pet().tracking.includes('food'));
   readonly glucoseEnabled = computed(() => this.pet().tracking.includes('bloodGlucose'));
   readonly healthTrackingEnabled = computed(() =>
-    this.pet().tracking.some((item) =>
-      ['bloodGlucose', 'insulin', 'medication'].includes(item),
-    ),
+    this.pet().tracking.some((item) => ['bloodGlucose', 'insulin', 'medication'].includes(item)),
   );
   readonly calories = this.petData.kcalToday;
   readonly caloriesRemaining = this.petData.kcalRemainingToday;
@@ -70,16 +68,10 @@ export class DashboardPage {
       ? 0
       : Math.min(100, (this.calories() / target) * 100);
   });
-  readonly latestGlucose = computed(() =>
-    this.latestHealthEntry('bloodGlucose'),
-  );
+  readonly latestGlucose = computed(() => this.latestHealthEntry('bloodGlucose'));
   readonly latestInsulin = computed(() => this.latestHealthEntry('insulin'));
-  readonly latestMedication = computed(() =>
-    this.latestHealthEntry('medication'),
-  );
-  readonly latestGlucoseTime = computed(() =>
-    this.formatTime(this.latestGlucose()?.measuredAt),
-  );
+  readonly latestMedication = computed(() => this.latestHealthEntry('medication'));
+  readonly latestGlucoseTime = computed(() => this.formatTime(this.latestGlucose()?.measuredAt));
   readonly setupTasks = computed<SetupTask[]>(() => {
     const tracking = this.pet().tracking;
     const tasks: SetupTask[] = [];
@@ -88,9 +80,7 @@ export class DashboardPage {
       tasks.push({
         key: 'dashboard.setupWeight',
         path: '/weight',
-        complete: this.petData
-          .weightEntries()
-          .some((entry) => entry.petId === this.pet().id),
+        complete: this.petData.weightEntries().some((entry) => entry.petId === this.pet().id),
       });
     }
 
@@ -104,9 +94,8 @@ export class DashboardPage {
         {
           key: 'dashboard.setupMeal',
           path: '/records/new',
-          complete: this.petData
-            .mealEvents()
-            .some((event) => event.petId === this.pet().id),
+          queryParams: { tab: 'food' },
+          complete: this.petData.mealEvents().some((event) => event.petId === this.pet().id),
         },
       );
     }
@@ -114,16 +103,13 @@ export class DashboardPage {
     return tasks;
   });
   readonly records = computed<DashboardRecord[]>(() => {
-    const meals = this.petData.mealEvents()
+    const meals = this.petData
+      .mealEvents()
       .filter((event) => event.petId === this.pet().id)
       .sort((a, b) => a.eatenAt.localeCompare(b.eatenAt));
     const foodById = new Map(this.petData.foods().map((food) => [food.id, food]));
     const locale =
-      this.activeLanguage() === 'pt'
-        ? 'pt-BR'
-        : this.activeLanguage() === 'es'
-          ? 'es'
-          : 'en-US';
+      this.activeLanguage() === 'pt' ? 'pt-BR' : this.activeLanguage() === 'es' ? 'es' : 'en-US';
 
     return meals.map((event) => {
       const time = new Date(event.eatenAt).toLocaleTimeString(locale, {
@@ -151,7 +137,8 @@ export class DashboardPage {
 
   readonly healthRecords = computed<DashboardHealthRecord[]>(() => {
     const today = localDateKey(new Date());
-    const entries = this.petData.healthEntries()
+    const entries = this.petData
+      .healthEntries()
       .filter(
         (entry) =>
           entry.petId === this.pet().id &&
@@ -173,9 +160,7 @@ export class DashboardPage {
         id: entry.id,
         type: entry.type,
         typeKey: `records.${entry.type}`,
-        ...(entry.type === 'medication'
-          ? { medicationName: entry.medicationName }
-          : {}),
+        ...(entry.type === 'medication' ? { medicationName: entry.medicationName } : {}),
         amount,
         time: this.formatTime(eventTime),
       };
@@ -188,9 +173,7 @@ export class DashboardPage {
       throw new Error('Language selector event did not originate from a select element');
     }
 
-    const language = this.languages.find(
-      ({ code }) => code === target.value,
-    )?.code;
+    const language = this.languages.find(({ code }) => code === target.value)?.code;
     if (!language) {
       throw new Error(`Unsupported language: ${target.value}`);
     }
@@ -204,7 +187,8 @@ export class DashboardPage {
   private latestHealthEntry<T extends HealthEntry['type']>(
     type: T,
   ): Extract<HealthEntry, { type: T }> | undefined {
-    const entries = this.petData.healthEntries()
+    const entries = this.petData
+      .healthEntries()
       .filter(
         (entry): entry is Extract<HealthEntry, { type: T }> =>
           entry.petId === this.pet().id && entry.type === type,
@@ -222,11 +206,7 @@ export class DashboardPage {
       return '';
     }
     const locale =
-      this.activeLanguage() === 'pt'
-        ? 'pt-BR'
-        : this.activeLanguage() === 'es'
-          ? 'es'
-          : 'en-US';
+      this.activeLanguage() === 'pt' ? 'pt-BR' : this.activeLanguage() === 'es' ? 'es' : 'en-US';
     return new Date(dateTime).toLocaleTimeString(locale, {
       hour: '2-digit',
       minute: '2-digit',

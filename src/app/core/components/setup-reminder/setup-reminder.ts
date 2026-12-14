@@ -1,10 +1,11 @@
 import { Component, computed, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Params, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 export interface SetupTask {
   key: string;
   path: string;
+  queryParams?: Params;
   complete: boolean;
 }
 
